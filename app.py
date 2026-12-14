@@ -78,7 +78,11 @@ def create_app():
     # Health check endpoint
     @app.route('/api/health', methods=['GET'])
     def health():
-        return jsonify({'status': 'healthy'}), 200
+        health = {"status": "healthy"}
+        version = os.getenv("APP_VERSION")
+        if version:
+            health["version"] = version
+        return jsonify(health), 200
     
     return app
 

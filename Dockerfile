@@ -7,6 +7,8 @@ RUN python -m pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
+ARG APP_VERSION
+ENV APP_VERSION=${APP_VERSION}
 EXPOSE 5000
 
 CMD ["python", "-m", "flask", "--app", "app:create_app", "run", "--host=0.0.0.0", "--port=5000"]
